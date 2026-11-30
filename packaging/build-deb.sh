@@ -36,10 +36,12 @@ mkdir -p \
   "$ROOT_DIR/usr/share/icons/hicolor/256x256/apps" \
   "$ROOT_DIR/usr/share/doc/$PACKAGE"
 
-cp "$ROOT"/{main.js,config.js,dl-crypto.js,downloads.js,offline-protocol.js,bridge.js,sync.js,presence.js,discord-rpc.js,page-state.js,package.json,icon.png} "$ROOT_DIR/usr/lib/$PACKAGE/"
+cp "$ROOT"/{main.js,config.js,dl-crypto.js,downloads.js,offline-protocol.js,bridge.js,sync.js,presence.js,discord-rpc.js,page-state.js,page-control.js,localapi.js,package.json,icon.png} "$ROOT_DIR/usr/lib/$PACKAGE/"
 cp "$ROOT"/ui/* "$ROOT_DIR/usr/lib/$PACKAGE/ui/"
 cp "$ROOT/packaging/flaco-desktop.desktop" "$ROOT_DIR/usr/share/applications/$PACKAGE.desktop"
 cp "$ROOT/icon.png" "$ROOT_DIR/usr/share/icons/hicolor/256x256/apps/$PACKAGE.png"
+install -m755 "$ROOT/packaging/flaco-ctl" "$ROOT_DIR/usr/bin/flaco-ctl"
+cp "$ROOT/API.md" "$ROOT_DIR/usr/share/doc/$PACKAGE/API.md"
 cp "$ROOT/LICENSE" "$ROOT_DIR/usr/share/doc/$PACKAGE/LICENSE"
 
 cat > "$ROOT_DIR/usr/bin/$PACKAGE" <<'LAUNCHER'

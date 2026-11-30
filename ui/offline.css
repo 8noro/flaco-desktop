@@ -4,6 +4,7 @@
 --fg:255,255,255;--acc:255,198,92;--pacc:255,198,92;--ok:#5ee19a;--warn:#ffc65c;--bad:#ff7a7a;--rail:78px;--bar:98px;--panel:360px;
 --ph:radial-gradient(circle at 50% 50%,var(--s1) 0 7%,rgba(var(--acc),.35) 8% 24%,transparent 25%),repeating-radial-gradient(circle at 50% 50%,var(--s2) 0 3px,var(--s3) 4px 6px)}
 body.th-light{--bg:#ebe8f1;--s1:#ffffff;--s2:#f3f0f8;--s3:#e2dded;--tx:#1b1724;--mu:#6c6479;--ln:rgba(0,0,0,.11);--fg:24,18,36;--acc:214,140,0;--pacc:214,140,0;--warn:#a96a00}
+body.th-abyss{--bg:#000;--s1:#050507;--s2:#0b0b10;--s3:#14141b}
 body.th-midnight{--bg:#000;--s1:#08080b;--s2:#111116;--s3:#1c1c24}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}

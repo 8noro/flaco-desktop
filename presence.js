@@ -151,7 +151,7 @@ class PresenceManager extends EventEmitter {
   _activity(s, cfg, start, end) {
     const a = { type: 2, details: pad(s.title), state: pad(s.artist), timestamps: { start: Math.floor(start) } };
     if (end) a.timestamps.end = Math.floor(end);
-    const base = String(cfg.url || '').replace(/\/+$/, '');
+    const base = String(s.base || cfg.url || '').replace(/\/+$/, '');
     // Discord baja la carátula desde su propio servidor: solo sirve con una URL https pública.
     if (/^https:\/\//i.test(base) && s.album_id) {
       a.assets = { large_image: `${base}/api/cover/album/${s.album_id}?s=512`, large_text: pad(s.album) };

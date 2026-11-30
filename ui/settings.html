@@ -11,6 +11,9 @@
   <label for="url">URL de FLACo!</label>
   <input id="url" type="text" spellcheck="false" autocomplete="off" placeholder="https://music.oron8.com">
   <p class="hint">Al guardar con otra URL, la ventana carga ese servidor.</p>
+  <label for="ugurl">URL de _FLACo! (opcional)</label>
+  <input id="ugurl" type="text" spellcheck="false" autocomplete="off" placeholder="Se completa sola al entrar a FLACo! con tu cuenta">
+  <p class="hint">Con esta dirección conocida, la grieta de «Mi cuenta» te lleva a _FLACo! dentro de esta misma ventana (en vez de abrir el navegador). También podés ir con <b>Ctrl+Alt+2</b> (_FLACo!) y <b>Ctrl+Alt+1</b> (FLACo!), o desde la bandeja. Cada servidor tiene sus propias descargas.</p>
 </div>
 
 <h2>Discord Rich Presence</h2>
@@ -25,7 +28,20 @@
   <label for="app">Application ID de Discord</label>
   <input id="app" type="text" spellcheck="false" autocomplete="off" inputmode="numeric" placeholder="Solo números (discord.com/developers/applications)">
   <p class="hint">Hace falta la app de escritorio de Discord abierta. No se usa API key: lee lo que suena directamente de la ventana, y respeta «Mostrar lo que escucho» de tu cuenta.</p>
+  <div class="row"><input id="presug" type="checkbox"><div><b>Mostrar _FLACo! en Discord</b><span class="hint">Apagado por defecto: lo que escuchás en _FLACo! no se publica.</span></div></div>
   <div class="st"><span class="dot" id="dot"></span><span id="pst">…</span></div>
+</div>
+
+<h2>API local</h2>
+<div class="card">
+  <div class="row"><input id="apion" type="checkbox"><div><b>Activar la API local</b><span class="hint">Deja que otras apps de tu PC (polybar, Stream Deck, scripts, overlays…) vean qué suena y lo controlen. Solo escucha en 127.0.0.1 y pide el token en cada pedido. Mirá <code>API.md</code>.</span></div></div>
+  <label for="apiport">Puerto</label>
+  <input id="apiport" type="text" inputmode="numeric" spellcheck="false" autocomplete="off" placeholder="7391">
+  <label for="apitok">Token</label>
+  <div class="row2"><input id="apitok" type="password" readonly spellcheck="false" autocomplete="off"><button id="apishow">Ver</button><button id="apicopy">Copiar</button></div>
+  <div class="btns"><button id="apiregen" class="danger">Generar token nuevo</button></div>
+  <div class="st"><span class="dot" id="apidot"></span><span id="apist">…</span></div>
+  <p class="hint" id="apifile"></p>
 </div>
 
 <h2>Descargas sin conexión</h2>

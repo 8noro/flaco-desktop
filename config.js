@@ -5,6 +5,11 @@ const path = require('path');
 
 const DEFAULTS = {
   url: 'https://music.oron8.com',
+  ugUrl: '',               // dirección de _FLACo! (se aprende sola desde FLACo! al entrar con tu cuenta, o se escribe a mano en Ajustes)
+  presenceUg: false,       // mostrar en Discord lo que escuchás en _FLACo! (por defecto NO: es el sótano)
+  apiEnabled: true,        // API local (ver API.md)
+  apiPort: 7391,
+  apiOrigins: [],          // páginas web a las que se les permite hablar con la API (avanzado; vacío = ninguna)
   presence: 'auto',        // auto | on | off
   discordAppId: '',
   closeToTray: true,

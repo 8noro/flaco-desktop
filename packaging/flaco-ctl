@@ -1,0 +1,28 @@
+#!/bin/sh
+# flaco-ctl: controla FLACo! Desktop desde la terminal, polybar, atajos, scripts... (usa la API local; ver API.md)
+# Lee puerto y token de ~/.config/flaco-desktop/api.json (o de $FLACO_API_FILE).
+F="${FLACO_API_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/flaco-desktop/api.json}"
+[ -r "$F" ] || { echo "No encuentro $F: ¿está abierto FLACo! Desktop con la API activada?" >&2; exit 1; }
+URL=$(sed -n 's/.*"url": *"\([^"]*\)".*/\1/p' "$F" | head -n1)
+TOK=$(sed -n 's/.*"token": *"\([^"]*\)".*/\1/p' "$F" | head -n1)
+get()  { curl -fsS -H "Authorization: Bearer $TOK" "$URL$1" ; }
+post() { curl -fsS -X POST -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' -d "${2:-{\}}" "$URL$1" ; }
+cmd="${1:-status}"; [ $# -gt 0 ] && shift
+case "$cmd" in
+  status)  get /v1/status ;;
+  now)     get /v1/status | sed -n 's/.*"title":"\([^"]*\)".*"artist":"\([^"]*\)".*/\2 - \1/p' ;;
+  play|pause|toggle|next|prev|like) post "/v1/$cmd" ;;
+  seek)    case "$1" in +*|-*) post /v1/seek "{\"delta\":$1}" ;; *) post /v1/seek "{\"position\":$1}" ;; esac ;;
+  volume)  case "$1" in +*|-*) post /v1/volume "{\"delta\":$1}" ;; mute) post /v1/volume '{"mute":true}' ;; unmute) post /v1/volume '{"mute":false}' ;; *) post /v1/volume "{\"volume\":$1}" ;; esac ;;
+  shuffle) post /v1/shuffle ;;
+  repeat)  post /v1/repeat ;;
+  track)   post /v1/play-track "{\"id\":$1}" ;;
+  album)   post /v1/play-album "{\"id\":$1}" ;;
+  add)     post /v1/queue-add "{\"id\":$1}" ;;
+  search)  get "/v1/search?q=$(printf %s "$*" | sed 's/ /%20/g')" ;;
+  queue)   get /v1/queue ;;
+  show|hide) post /v1/window "{\"action\":\"$cmd\"}" ;;
+  events)  curl -fsSN -H "Authorization: Bearer $TOK" "$URL/v1/events" ;;
+  *) echo "uso: flaco-ctl [status|now|play|pause|toggle|next|prev|like|seek <s|+s|-s>|volume <0-1|+x|-x|mute|unmute>|shuffle|repeat|track <id>|album <id>|add <id>|search <texto>|queue|show|hide|events]" >&2; exit 2 ;;
+esac
+echo

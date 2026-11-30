@@ -11,7 +11,7 @@ const server = qs.get('u') || '';
 const why = (qs.get('e') || '').replace(/^net::/, '');
 const manual = qs.get('m') === '1';
 const theme = qs.get('th') || 'dark';
-if (theme === 'light' || theme === 'midnight') document.body.classList.add('th-' + theme);
+if (theme === 'light' || theme === 'midnight' || theme === 'abyss') document.body.classList.add('th-' + theme);
 
 const mmss = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const dur = (s) => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h} h ${m} min` : m ? `${m} min` : `${s} s`; };

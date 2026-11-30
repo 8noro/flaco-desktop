@@ -22,6 +22,8 @@ FLACo! Desktop is based on the original work by [Oron_8 (@Oron8)](https://github
 - **Offline mode:** download music from the web player and listen through a built-in local interface when you're offline.
 - **Download manager:** queue, pause, retries, configurable concurrency and audio quality. Keep albums, playlists, artists, and liked tracks downloaded.
 - **Discord Rich Presence:** show what you're listening to, with automatic detection to avoid conflicts with `flaco-presence`.
+- **_FLACo! integrado:** la grieta de «Mi cuenta» te lleva a _FLACo! dentro de la misma ventana (`Ctrl+Alt+2` / `Ctrl+Alt+1` para ir y volver). Cada servidor tiene sus descargas, y _FLACo! no se publica en Discord salvo que lo actives.
+- **API local:** controlá el reproductor desde otras apps (`flaco-ctl`, scripts, overlays). Ver [API.md](./API.md).
 - **Client settings:** customize the server URL, presence, download quality, and window behavior.
 
 ## Requirements
@@ -122,6 +124,7 @@ Settings and downloads are stored in Electron's application data directory. Down
 | `offline-protocol.js`, `ui/offline.*` | Local protocol and offline player |
 | `bridge.js`, `sync.js`, `page-state.js` | Web player integration and synchronization |
 | `presence.js`, `discord-rpc.js` | Discord Rich Presence |
+| `localapi.js`, `page-control.js` | API local (HTTP en 127.0.0.1) y scripts de control del reproductor |
 | `ui/` | Settings screens and interface assets |
 | `packaging/`, `install.sh` | Linux launcher, desktop entry, and installer |
 

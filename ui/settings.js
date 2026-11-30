@@ -10,12 +10,27 @@ function paint(snap) {
     $('tray').checked = !!c.closeToTray; $('min').checked = !!c.startMinimized;
     $('dlq').value = c.dlQuality || 'source'; $('dlc').value = String(c.dlConcurrency || 2);
     $('dlask').checked = !!c.dlAsk; $('dlexp').value = String(c.dlExpireDays || 0);
+    $('ugurl').value = c.ugUrl || ''; $('presug').checked = !!c.presenceUg;
+    $('apion').checked = c.apiEnabled !== false; $('apiport').value = String(c.apiPort || 7391);
     loaded = true;
+    loadTok();
   }
   $('ver').textContent = 'v' + snap.version;
   paintStatus(snap.presence);
   paintDl(snap.dl);
+  paintApi(snap.api);
 }
+
+function paintApi(a) {
+  if (!a) return;
+  $('apist').textContent = a.listening ? 'Escuchando en ' + a.url : (a.error || 'Desactivada');
+  $('apidot').className = 'dot ' + (a.listening ? 'ok' : a.error ? 'warn' : '');
+  $('apifile').textContent = a.infoFile ? 'Para scripts: puerto y token están en ' + a.infoFile + ' (solo lo lee tu usuario).' : '';
+}
+async function loadTok(act) { const r = await window.flacoCfg.apiToken(act); if (r) { $('apitok').value = r.token; paintApi(r.status); } }
+$('apishow').onclick = () => { const i = $('apitok'); i.type = i.type === 'password' ? 'text' : 'password'; $('apishow').textContent = i.type === 'password' ? 'Ver' : 'Ocultar'; };
+$('apicopy').onclick = async () => { try { await navigator.clipboard.writeText($('apitok').value); $('msg').className = 'ok'; $('msg').textContent = 'Token copiado'; setTimeout(() => { $('msg').textContent = ''; }, 2000); } catch { $('apitok').type = 'text'; $('apitok').select(); } };
+$('apiregen').onclick = () => { if (confirm('¿Generar un token nuevo? Las apps que usaban el anterior van a dejar de funcionar hasta que les pongas el nuevo.')) loadTok('regenerate'); };
 
 const mb = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + ' GB' : (n / 1e6).toFixed(1) + ' MB');
 const STATE = { queued: 'en cola', downloading: 'bajando', paused: 'en pausa', error: 'error' };
@@ -83,18 +98,18 @@ function paintStatus(p) {
   $('pst').textContent = p.text;
   $('dot').className = 'dot ' + (p.code === 'playing' ? 'ok' : (p.code === 'waiting' || p.code === 'noid') ? 'warn' : '');
 }
-async function refresh() { const s = await window.flacoCfg.get(); if (s) { if (loaded) { paintStatus(s.presence); paintDl(s.dl); } else paint(s); } }
+async function refresh() { const s = await window.flacoCfg.get(); if (s) { if (loaded) { paintStatus(s.presence); paintDl(s.dl); paintApi(s.api); } else paint(s); } }
 
 $('save').onclick = async () => {
   const m = $('msg'); m.className = ''; m.textContent = '';
   const r = await window.flacoCfg.set({
-    url: $('url').value, presence: $('presence').value, discordAppId: $('app').value,
+    url: $('url').value, ugUrl: $('ugurl').value, presenceUg: $('presug').checked, apiEnabled: $('apion').checked, apiPort: Number($('apiport').value) || 7391, presence: $('presence').value, discordAppId: $('app').value,
     closeToTray: $('tray').checked, startMinimized: $('min').checked,
     dlQuality: $('dlq').value, dlConcurrency: Number($('dlc').value), dlAsk: $('dlask').checked, dlExpireDays: Number($('dlexp').value),
   });
   if (r && r.error) { m.className = 'err'; m.textContent = r.error; return; }
   m.className = 'ok'; m.textContent = 'Guardado';
-  if (r.state) { paintStatus(r.state.presence); paintDl(r.state.dl); }
+  if (r.state) { paintStatus(r.state.presence); paintDl(r.state.dl); paintApi(r.state.api); }
   setTimeout(() => { m.textContent = ''; }, 2500);
 };
 $('close').onclick = () => window.close();

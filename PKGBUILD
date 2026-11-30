@@ -1,6 +1,6 @@
 # Maintainer: 8noro <tu@mail>
 pkgname=flaco-desktop
-pkgver=1.2
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="Cliente de escritorio de FLACo! (Electron) con descargas offline y Discord Rich Presence"
 arch=('any')
@@ -14,13 +14,15 @@ package() {
   cd "$srcdir/flaco-desktop-$pkgver"
   install -d "$pkgdir/usr/lib/$pkgname" "$pkgdir/usr/bin"
   cp -r main.js config.js dl-crypto.js downloads.js offline-protocol.js \
-        bridge.js sync.js presence.js discord-rpc.js page-state.js \
+        bridge.js sync.js presence.js discord-rpc.js page-state.js page-control.js localapi.js \
         package.json icon.png ui "$pkgdir/usr/lib/$pkgname/"
 
   printf '#!/bin/sh\nexec electron --ozone-platform-hint=auto /usr/lib/flaco-desktop "$@"\n' \
     > "$pkgdir/usr/bin/flaco-desktop"
   chmod 755 "$pkgdir/usr/bin/flaco-desktop"
 
+  install -Dm755 packaging/flaco-ctl "$pkgdir/usr/bin/flaco-ctl"
+  install -Dm644 API.md "$pkgdir/usr/share/doc/$pkgname/API.md"
   install -Dm644 packaging/flaco-desktop.desktop \
     "$pkgdir/usr/share/applications/flaco-desktop.desktop"
   install -Dm644 icon.png \
