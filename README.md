@@ -98,7 +98,7 @@ npm install
 npm start
 ```
 
-By default, the app opens `https://music.oron8.com`. You can change the server URL in the client settings.
+By default, the app opens `https://flaco.oron8.com`. You can change the server URL in the client settings.
 
 ## Usage
 
